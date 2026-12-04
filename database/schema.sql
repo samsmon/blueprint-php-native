@@ -1,13 +1,3 @@
--- schema.sql
--- Struktur tabel untuk contoh ini. Jalankan sekali pada database yang masih kosong.
---
--- Tutorial singkat:
--- 1. Buat database kosong di MySQL, lalu import file ini.
--- 2. Gunakan ENGINE=InnoDB. Transaksi dan foreign key tidak berfungsi di MyISAM.
--- 3. loans adalah header, loan_items adalah detail. Satu loan punya banyak item.
---
--- Di Laravel, file seperti ini disebut migration.
-
 CREATE TABLE books (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     title   VARCHAR(150) NOT NULL,
