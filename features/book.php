@@ -11,6 +11,15 @@
  *    membaca $_POST, memvalidasi, memanggil fungsi CRUD, lalu redirect
  *    (di Laravel: Controller).
  *
+ * Nama fungsi sengaja mengikuti Laravel (Eloquent):
+ *   book_all()            Book::all()
+ *   book_find($id)        Book::find($id)
+ *   book_search($keyword) Book::where('title', 'like', "%$keyword%")->get()
+ *   book_count()          Book::count()
+ *   book_create($data)    Book::create($data)
+ *   book_update($id, $data)  Book::find($id)->update($data)
+ *   book_delete($id)      Book::destroy($id)
+ *
  * Aturan: file di features/ tidak boleh berisi HTML, file di pages/ tidak
  * boleh berisi SQL. Untuk fitur baru, ikuti pola yang sama dengan file ini.
  */
@@ -18,6 +27,20 @@
 function book_all(): array
 {
     return db()->query('SELECT * FROM books ORDER BY title')->fetchAll();
+}
+
+function book_count(): int
+{
+    return (int) db()->query('SELECT COUNT(*) FROM books')->fetchColumn();
+}
+
+// Mencari di judul atau penulis. Tanda % milik LIKE ditempel ke nilai, bukan
+// ke SQL-nya, jadi tetap aman dari SQL injection.
+function book_search(string $keyword): array
+{
+    $stmt = db()->prepare('SELECT * FROM books WHERE title LIKE ? OR author LIKE ? ORDER BY title');
+    $stmt->execute(['%' . $keyword . '%', '%' . $keyword . '%']);
+    return $stmt->fetchAll();
 }
 
 function book_find(int $id): ?array

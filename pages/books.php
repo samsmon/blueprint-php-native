@@ -24,7 +24,9 @@ $edit = isset($_GET['edit']) ? book_find((int) $_GET['edit']) : null;
 // Setelah validasi gagal, isi form tetap seperti yang diketik user.
 $form = $_POST ?: ($edit ?? []);
 
-$books = book_all();
+// Kotak pencarian: ?q=kata. Tanpa kata kunci, tampilkan semua buku.
+$q     = trim($_GET['q'] ?? '');
+$books = $q !== '' ? book_search($q) : book_all();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -55,6 +57,12 @@ $books = book_all();
         <input type="number" name="stock" min="0" value="<?= e((string) ($form['stock'] ?? 0)) ?>">
         <p><button type="submit"><?= $edit ? 'Update' : 'Add' ?></button></p>
     </form>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search title or author" value="<?= e($q) ?>">
+        <button type="submit">Search</button>
+    </form>
+    <p>Total books in database: <?= book_count() ?></p>
 
     <table>
         <tr><th>Title</th><th>Author</th><th>Stock</th><th>Action</th></tr>

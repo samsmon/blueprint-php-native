@@ -13,6 +13,8 @@
  * 3. Data yang sudah tersimpan tidak dihapus lewat halaman ini.
  *
  * Di Laravel: DB::transaction(function () { ... }).
+ * Padanan nama: loan_all() = Loan::all(), loan_create() = Loan::create() di
+ * dalam DB::transaction().
  */
 
 function loan_all(): array
