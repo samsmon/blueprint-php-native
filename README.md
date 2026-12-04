@@ -13,11 +13,12 @@ Requires PHP 8.1+ and MySQL/MariaDB (InnoDB).
 1. Create an empty database and import `database/schema.sql`.
 2. Replace the placeholder values in `db.php`.
 3. From this folder run `php -S localhost:8000`, then open
-   `http://localhost:8000/pages/books.php`.
+   `http://localhost:8000`, which redirects to `pages/books.php`.
 
 ## Structure
 
 ```
+index.php           entry point: redirects to pages/books.php
 db.php              database connection (placeholder values)
 helper.php          e() to escape output, redirect()
 connection.php      the one file a page includes; loads everything above
